@@ -8,9 +8,6 @@ struct TranslatorView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
-            Divider().opacity(0.55)
-
             if appState.needsAccessibilityPermission {
                 accessibilityBanner
                     .padding(.horizontal, 20)
@@ -97,26 +94,6 @@ struct TranslatorView: View {
             Text(appState.errorMessage
                  ?? String(localized: "error.unknown", defaultValue: "Unknown error"))
         }
-    }
-
-    private var header: some View {
-        HStack(spacing: 14) {
-            Image("BrandIcon")
-                .resizable()
-                .frame(width: 28, height: 28)
-            Text(verbatim: "LinguaDock")
-                .font(.system(size: 15, weight: .semibold))
-                .help(String(localized: "app.tagline", defaultValue: "Read any language with ease"))
-            Spacer()
-            SettingsLink {
-                Image(systemName: "gearshape")
-                    .font(.title3)
-            }
-            .buttonStyle(.plain)
-            .help(String(localized: "common.settings", defaultValue: "Settings"))
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 10)
     }
 
     private var accessibilityBanner: some View {
