@@ -56,7 +56,7 @@ LinguaDock 不绑定单一翻译供应商：
 
 ## 为 macOS 交互而生
 
-- 原生 SwiftUI 窗口与系统设置体验
+- 翻译窗口为正文留出更多空间。滚动原文或译文时，滚动条浮在文字区域上方。按 `⌘,` 或从菜单栏打开设置。
 - 状态栏图标，没有窗口也能用：打开窗口、翻译选中文字、截屏识别并翻译、打开设置
 - 不占 Dock：`⌘W` 收起窗口时 Dock 图标一起消失。LinguaDock 继续在状态栏运行，
   快捷键照常工作，重新打开时窗口和你离开时一样。可在「设置 > 通用」关掉
@@ -128,7 +128,7 @@ pnpm dev
   Swift 里硬编码中文时失败。合法例外在行尾加 `// i18n-exempt`。
 - **`TargetLanguage.promptName` 必须保持英文**——它会进到发给模型的 system prompt。只有
   `displayName` 走本地化，`LinguaDockTests/TargetLanguageTests.swift` 守着这个区别。
-- PopClip 扩展自带三语文案，在 `PopClip/LinguaDock.popclipext/Config.yaml` 与 `Main.ts`。
+- 独立的 PopClip 扩展提供英语、简体中文、繁体中文和日语文案，见 `PopClip/LinguaDock.popclipext/Config.yaml` 与 `Main.ts`。
   Raycast 扩展没有本地化机制，按惯例保持英文。
 
 ## 本地开发
@@ -161,7 +161,7 @@ xcodebuild test \
 ./scripts/install-local.sh
 ```
 
-首次运行安装脚本时会在登录钥匙串中创建 LinguaDock 专用的本地代码签名身份，让辅助功能授权在后续本地更新中保持有效。该身份只用于本机开发。
+首次运行安装脚本时会在登录钥匙串中创建供调试版使用的本地签名身份。正式版 DMG 使用另一张证书，切换版本后 macOS 可能会再次请求授权。
 
 状态栏图标由 app 图标生成，不单独画，两者不会走样。改过 `AppIcon` 后重新跑：
 

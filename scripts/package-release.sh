@@ -185,8 +185,8 @@ Settings first:
                       `ollama pull qwen3.5:9b` and `ollama serve`. Pick Ollama in
                       Settings; the default address http://localhost:11434 needs
                       no API key.
-  OpenAI Compatible — pick it in Settings and fill in the base URL, API key and
-                      model of any OpenAI-compatible endpoint.
+  Cloud or custom   — choose a provider in Settings, or select Custom and enter
+                      the endpoint and protocol. Set the model and API key.
 
 
 LinguaDock — 第一次打开
@@ -210,8 +210,8 @@ LinguaDock 自己不做翻译，先在「设置」里指定一个翻译后端：
   Ollama            — 从 https://ollama.com 装好，执行 `ollama pull qwen3.5:9b`
                       和 `ollama serve`。在「设置」里选 Ollama，默认地址
                       http://localhost:11434，不需要 API key。
-  OpenAI Compatible — 在「设置」里选它，填任意 OpenAI 兼容接口的 base URL、
-                      API key 和模型名。
+  云端或自定义服务  — 在「设置」中选择服务商，或选「自定义」并填写接口地址和协议。
+                      设置模型和 API Key。
 
 
 LinguaDock — 第一次打開
@@ -235,8 +235,8 @@ LinguaDock 自己不做翻譯，先在「設定」裡指定一個翻譯後端：
   Ollama            — 從 https://ollama.com 裝好，執行 `ollama pull qwen3.5:9b`
                       和 `ollama serve`。在「設定」裡選 Ollama，預設位址
                       http://localhost:11434，不需要 API key。
-  OpenAI Compatible — 在「設定」裡選它，填任意 OpenAI 相容介面的 base URL、
-                      API key 和模型名稱。
+  雲端或自訂服務    — 在「設定」中選擇服務商，或選「自訂」並填寫端點和協定。
+                      設定模型與 API Key。
 NOTE
 }
 

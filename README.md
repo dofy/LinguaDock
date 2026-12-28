@@ -71,7 +71,8 @@ with a local Ollama, a translation request never has to leave the Mac.
 
 ## Built for the way macOS works
 
-- Native SwiftUI windows and a native Settings experience
+- The translation window leaves more room for text. Scrollbars float over the
+  source and translation as you scroll. Open Settings with `⌘,` or from the menu bar.
 - A menu bar icon, so the app is reachable without a window: open it, read
   the selection, capture the screen, or open Settings
 - Stays out of the Dock: `⌘W` puts the window away and takes the Dock icon
@@ -164,7 +165,8 @@ Settings → General → Language & Region.
 - **`TargetLanguage.promptName` must stay English** — it goes into the system
   prompt sent to the model. Only `displayName` is localized, and
   `LinguaDockTests/TargetLanguageTests.swift` guards the difference.
-- The PopClip extension carries its own trilingual strings in
+- The separate PopClip extension includes English, Simplified Chinese,
+  Traditional Chinese and Japanese strings in
   `PopClip/LinguaDock.popclipext/Config.yaml` and `Main.ts`. Raycast extensions
   have no localization mechanism and stay English by convention.
 
@@ -199,16 +201,16 @@ Installing a local debug build:
 ./scripts/install-local.sh
 ```
 
+The first run of `install-local.sh` creates a local signing identity for debug
+builds. The release DMG uses a different certificate. When switching builds,
+macOS may ask you to grant access again.
+
 The menu bar icon is generated from the app icon rather than drawn separately,
 so the two cannot drift apart. Re-run it after changing `AppIcon`:
 
 ```bash
 swift scripts/generate_menubar_icon.swift
 ```
-
-The first run of that script creates a LinguaDock-specific local code-signing
-identity in your login keychain, so the Accessibility grant survives later local
-updates. That identity is for development on this machine only.
 
 Packaging a build for someone else:
 

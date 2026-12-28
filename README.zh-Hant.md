@@ -60,7 +60,7 @@ App 不內建遙測。文字只會傳送到你在設定中選的服務；用本�
 
 ## 為 macOS 的互動方式而做
 
-- 原生 SwiftUI 視窗與原生的設定體驗
+- 翻譯視窗為內文留出更多空間。捲動原文或譯文時，捲軸浮在文字區域上方。按 `⌘,` 或從選單列打開設定。
 - 狀態列圖示，沒有視窗也能用：打開視窗、翻譯選取文字、擷取螢幕並翻譯、打開設定
 - 不佔 Dock：`⌘W` 收起視窗時 Dock 圖示一起消失。LinguaDock 繼續在狀態列執行，
   快速鍵照常運作，重新打開時視窗和你離開時一樣。可在「設定 > 一般」關掉
@@ -137,7 +137,7 @@ pnpm dev
   Swift 裡硬編碼中文時失敗。合法例外在行尾加 `// i18n-exempt`。
 - **`TargetLanguage.promptName` 必須保持英文** —— 它會進到發給模型的 system prompt。只有
   `displayName` 本機化，`LinguaDockTests/TargetLanguageTests.swift` 守著這個差別。
-- PopClip 擴充功能自己帶三語文案，在 `PopClip/LinguaDock.popclipext/Config.yaml` 與
+- 獨立的 PopClip 擴充功能提供英文、簡體中文、繁體中文和日文，見 `PopClip/LinguaDock.popclipext/Config.yaml` 與
   `Main.ts`。Raycast 擴充功能沒有本機化機制，按慣例保持英文。
 
 ## 本機開發
@@ -171,8 +171,7 @@ xcodebuild test \
 ./scripts/install-local.sh
 ```
 
-第一次執行安裝腳本時，會在登入鑰匙串中建立 LinguaDock 專用的本機程式碼簽署身分，讓輔助
-使用授權在之後的本機更新中保持有效。這個身分只用於這台機器上的開發。
+首次執行安裝腳本時，會在登入鑰匙圈中建立除錯版使用的本機簽署身分。正式版 DMG 使用另一張憑證，切換版本後 macOS 可能會再次要求授權。
 
 狀態列圖示由 app 圖示生成，不另外畫，兩者不會走樣。改過 `AppIcon` 後重新執行：
 
